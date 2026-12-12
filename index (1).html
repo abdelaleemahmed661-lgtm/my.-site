@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة عربي</title>
+<meta name="claude:search" content="Arabic-language login page for a study platform called Arabic Platform. Visitors enter a username and password to sign in or create an account, then see a list of school subjects with lessons. Dark blue background with a white rounded card and orange buttons, laid out right to left for phones.">
+
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, Tahoma, sans-serif; background: #1e3a5f; text-align: center; color: white; margin: 0; padding: 20px; font-size: 18px; }
+h1 { font-size: 2.2rem; margin: 40px 0 30px; }
+.box { background: white; color: black; width: 100%; max-width: 420px; margin: auto; padding: 30px 24px; border-radius: 24px; }
+input { width: 100%; padding: 15px; margin: 7px 0; border: 1px solid #ccc; border-radius: 14px; font-size: 18px; font-family: inherit; text-align: right; }
+input:focus { outline: 2px solid #ff8c00; border-color: #ff8c00; }
+.buttons { display: flex; gap: 12px; margin-top: 10px; }
+button { flex: 1; background: #ff8c00; color: white; border: none; padding: 15px 10px; border-radius: 14px; cursor: pointer; font-size: 18px; font-family: inherit; }
+button:hover { background: #e67e00; }
+.course { background: #eef4ff; padding: 16px; margin: 10px 0; border-radius: 14px; cursor: pointer; font-size: 18px; }
+#msg { min-height: 1em; }
+a { color: #1e3a5f; font-weight: bold; }
+.contact { margin: 24px 0; }
+</style>
+</head>
+<body>
+<h1>منصة عربي</h1>
+<div class="box">
+  <input id="name" placeholder="اسم المستخدم" autocomplete="username">
+  <input id="pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
+  <div class="buttons">
+    <button onclick="login()">تسجيل الدخول</button>
+    <button onclick="signup()">حساب جديد</button>
+  </div>
+  <p id="msg"></p>
+  <div id="courses" style="display:none">
+    <h2>الكورسات المتاحة</h2>
+    <div class="course" onclick="openCourse('Arabic','حل النماذج الاسترشاديه','nahw300.pdf')">📚 عربي</div>
+    <div class="course" onclick="openCourse('انجليزي','الدرس الاول')">📚 انجليزي</div>
+    <div class="course" onclick="openCourse('كيميا','الدرس الاول')">📚 كيميا</div>
+    <div class="course" onclick="openCourse('فيزيا','الدرس الاول')">📚 فيزيا</div>
+    <div class="course" onclick="openCourse('أحياء','الدرس الاول')">📚 أحياء</div>
+    <p id="lesson"></p>
+  </div>
+</div>
+<script>
+let users = {"ahmed": "1234"};
+
+function signup() {
+  let name = document.getElementById("name").value;
+  let pass = document.getElementById("pass").value;
+  if (name == "" || pass == "") {
+    document.getElementById("msg").innerText = "اكتب الاسم وكلمة السر الاول";
+  } else if (users[name]) {
+    document.getElementById("msg").innerText = "الاسم ده موجود، اختار اسم تاني";
+  } else {
+    users[name] = pass;
+    document.getElementById("msg").innerText = "تم عمل الحساب، دوس تسجيل الدخول";
+  }
+}
+
+function login() {
+  let name = document.getElementById("name").value;
+  let pass = document.getElementById("pass").value;
+  if (users[name] == pass && pass != "") {
+    document.getElementById("msg").innerText = "تم تسجيل الدخول، اهلا " + name;
+    document.getElementById("courses").style.display = "block";
+  } else {
+    document.getElementById("msg").innerText = "بياناتك غلط";
+  }
+}
+
+function openCourse(title, lesson, file) {
+  document.getElementById("lesson").innerHTML = title + " - " + lesson + (file ? '<br><a href="' + file + '" target="_blank">Open PDF</a>' : '');
+}
+</script>
+<p class="contact">للاستفسار: 01012687124</p>
+</body>
+</html>
