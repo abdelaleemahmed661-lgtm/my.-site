@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>`
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -23,7 +23,7 @@ button:hover { background: #e67e00; }
 <p id="msg"></p>
 <div id="courses" style="display:none">
 <h2>الكورسات المتاحة</h2>
-<div class="course" onclick="openCourse('Arabic','حل النماذج الاسترشاديه','حل النماذج الاسترشاديه.pdf')">عربي</div>
+<div class="course" onclick="openCourse('Arabic','حل النماذج الاسترشاديه','nahw300.pdf')">عربي</div>
 <div class="course" onclick="openCourse('انجليزي','الدرس الاول')">📚 انجليزي</div>
 <div class="course" onclick="openCourse('كيميا','الدرس الاول')">📚 كيميا</div>
 <div class="course" onclick="openCourse('فيزيا','الدرس الاول')">📚 فيزيا</div>
@@ -56,8 +56,10 @@ function login() {
   } else {
     document.getElementById("msg").innerText = "بياناتك غلط";
   }
-}function openCourse(title, lesson, file) {
- document.getElementById("lesson").innerHTML = title + " - " + lesson+(file ? '<br><a href=" ' +file+' " target="_blank">Open PDF</a>' : '');
+}
+
+function openCourse(title, lesson, file) {
+  document.getElementById("lesson").innerHTML = title + " - " + lesson + (file ? '<br><a href="' + file + '" target="_blank">Open PDF</a>' : '');
 }
 </script>
 </body>
