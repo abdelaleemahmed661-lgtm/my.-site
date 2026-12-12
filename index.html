@@ -2,66 +2,59 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>منصة عربي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقعي</title>
 <style>
-body { font-family: Arial; background: #1e3a5f; text-align: center; color: white; padding-top: 50px; }
-.box { background: white; color: black; width: 320px; margin: auto; padding: 25px; border-radius: 15px; }
-input { width: 90%; padding: 10px; margin: 7px; border: 1px solid #ccc; border-radius: 8px; }
-button { background: #ff8c00; color: white; border: none; padding: 11px 25px; margin: 5px; border-radius: 8px; cursor: pointer; font-size: 16px; }
-button:hover { background: #e67e00; }
-.course { background: #eef4ff; padding: 12px; margin: 8px; border-radius: 8px; }
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+font-family:Arial;
+text-align:center;
+padding:15px;
+box-sizing:border-box;
+}
+.box{
+background:white;
+padding:40px 20px;
+border-radius:20px;
+width:100%;
+max-width:420px;
+box-sizing:border-box;
+}
+h1{font-size:36px;margin:0 0 15px}
+p{font-size:26px;margin:0 0 25px}
+a{
+display:block;
+background:#007bff;
+color:white;
+padding:20px;
+border-radius:12px;
+text-decoration:none;
+font-size:26px;
+font-weight:bold;
+}
+.footer{
+color:white;
+font-size:26px;
+font-weight:bold;
+margin-top:25px;
+}
 </style>
 </head>
 <body>
-<h1>منصة عربي</h1>
+
 <div class="box">
-<input id="name" placeholder="اسم المستخدم">
-<input id="pass" type="password" placeholder="كلمة السر">
-<br>
-<button onclick="login()">تسجيل الدخول</button>
-<button onclick="signup()">حساب جديد</button>
-<p id="msg"></p>
-<div id="courses" style="display:none">
-<h2>الكورسات المتاحة</h2>
-<div class="course" onclick="openCourse('Arabic','حل النماذج الاسترشاديه','nahw300.pdf')">عربي</div>
-<div class="course" onclick="openCourse('انجليزي','الدرس الاول')">📚 انجليزي</div>
-<div class="course" onclick="openCourse('كيميا','الدرس الاول')">📚 كيميا</div>
-<div class="course" onclick="openCourse('فيزيا','الدرس الاول')">📚 فيزيا</div>
-<div class="course" onclick="openCourse('أحياء','الدرس الاول')">📚 أحياء</div>
-<p id="lesson"></p>
+<h1>أهلاً بيك في موقعي</h1>
+<p>اضغط لتحميل الملف</p>
+<a href="file.pdf" download>تحميل الملف</a>
 </div>
-</div>
-<script>
-let users = {"ahmed": "1234"};
 
-function signup() {
-  let name = document.getElementById("name").value;
-  let pass = document.getElementById("pass").value;
-  if (name == "" || pass == "") {
-    document.getElementById("msg").innerText = "اكتب الاسم وكلمة السر الاول";
-  } else if (users[name]) {
-    document.getElementById("msg").innerText = "الاسم ده موجود، اختار اسم تاني";
-  } else {
-    users[name] = pass;
-    document.getElementById("msg").innerText = "تم عمل الحساب، دوس تسجيل الدخول";
-  }
-}
+<p class="footer">للاستفسار: 01012687124</p>
 
-function login() {
-  let name = document.getElementById("name").value;
-  let pass = document.getElementById("pass").value;
-  if (users[name] == pass && pass != "") {
-    document.getElementById("msg").innerText = "تم تسجيل الدخول، اهلا " + name;
-    document.getElementById("courses").style.display = "block";
-  } else {
-    document.getElementById("msg").innerText = "بياناتك غلط";
-  }
-}
-
-function openCourse(title, lesson, file) {
-  document.getElementById("lesson").innerHTML = title + " - " + lesson + (file ? '<br><a href="' + file + '" target="_blank">Open PDF</a>' : '');
-}
-</script>
-  <p>للاستفسار: 01012687124</p>
 </body>
 </html>
