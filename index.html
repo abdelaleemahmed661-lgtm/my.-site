@@ -1,78 +1,207 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منصة عربي</title>
-<meta name="claude:search" content="Arabic-language login page for a study platform called Arabic Platform. Visitors enter a username and password to sign in or create an account, then see a list of school subjects with lessons. Dark blue background with a white rounded card and orange buttons, laid out right to left for phones.">
-
+<meta charset="utf-8">
+<title>ورقتي - ثانوية عامة</title>
+<meta name="claude:search" content="موقع ورقتي للثانوية العامة في مصر: ملازم شرح وملخصات ليلة الامتحان وامتحانات السنين ونماذج الوزارة بصيغة PDF. الطالب يختار السنة والشعبة والمادة ويحمّل مجانًا، والمدرسين يرفعوا ملازمهم بأسمائهم. شبه مكتبة ملفات تعليمية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
-body { font-family: Arial, Tahoma, sans-serif; background: #1e3a5f; text-align: center; color: white; margin: 0; padding: 20px; font-size: 18px; }
-h1 { font-size: 2.2rem; margin: 40px 0 30px; }
-.box { background: white; color: black; width: 100%; max-width: 420px; margin: auto; padding: 30px 24px; border-radius: 24px; }
-input { width: 100%; padding: 15px; margin: 7px 0; border: 1px solid #ccc; border-radius: 14px; font-size: 18px; font-family: inherit; text-align: right; }
-input:focus { outline: 2px solid #ff8c00; border-color: #ff8c00; }
-.buttons { display: flex; gap: 12px; margin-top: 10px; }
-button { flex: 1; background: #ff8c00; color: white; border: none; padding: 15px 10px; border-radius: 14px; cursor: pointer; font-size: 18px; font-family: inherit; }
-button:hover { background: #e67e00; }
-.course { background: #eef4ff; padding: 16px; margin: 10px 0; border-radius: 14px; cursor: pointer; font-size: 18px; }
-#msg { min-height: 1em; }
-a { color: #1e3a5f; font-weight: bold; }
-.contact { margin: 24px 0; }
+:root{--bg:#f2f5fa;--card:#fff;--ink:#12233f;--mut:#5b6b85;--line:#d5deec;--pen:#d6336c;--hl:#ffe066;--ok:#1b7f5c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--card:#16213a;--ink:#e8eefb;--mut:#9fb0cc;--line:#2a3a5c;--pen:#ff6b9a;--hl:#7a6a12;--ok:#4cc79a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--card:#16213a;--ink:#e8eefb;--mut:#9fb0cc;--line:#2a3a5c;--pen:#ff6b9a;--hl:#7a6a12;--ok:#4cc79a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.7}
+h1,h2,h3,.brand{font-family:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 8px}
+.brand{font-size:30px;font-weight:700}
+.brand span{background:linear-gradient(transparent 58%,var(--hl) 58%);padding:0 4px}
+header p{margin:6px 0 0;color:var(--mut)}
+nav{display:flex;gap:8px;margin:18px 0}
+nav button{flex:1;padding:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Readex Pro",Tahoma,sans-serif;border-radius:10px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.step{margin:18px 0 6px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;font:500 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--hl);border-color:var(--ink);font-weight:600;color:var(--ink)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#fff}
+.list{display:grid;gap:10px;margin:18px 0 40px}
+.file{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-right:5px solid var(--pen);border-radius:8px;padding:12px 14px}
+.file .info{flex:1;min-width:0}
+.file h3{font-size:16px;line-height:1.5}
+.file small{color:var(--mut);display:block}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);margin-inline-start:6px}
+.dl{padding:9px 14px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font:600 14px "Readex Pro",Tahoma,sans-serif;cursor:pointer;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:10px}
+form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:12px;margin-bottom:40px}
+label{display:grid;gap:4px;font-weight:500;font-size:14px}
+input,select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.file{flex-wrap:wrap}.dl{width:100%}}
+form .dl{padding:12px;font-size:16px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
+#toast.on{opacity:1}
+.hid,form.hid{display:none}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:0 0 30px}
 </style>
 </head>
 <body>
-<h1>منصة عربي</h1>
-<div class="box">
-  <input id="name" placeholder="اسم المستخدم" autocomplete="username">
-  <input id="pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
-  <div class="buttons">
-    <button onclick="login()">تسجيل الدخول</button>
-    <button onclick="signup()">حساب جديد</button>
-  </div>
-  <p id="msg"></p>
-  <div id="courses" style="display:none">
-    <h2>الكورسات المتاحة</h2>
-    <div class="course" onclick="openCourse('Arabic','حل النماذج الاسترشاديه','nahw300.pdf')">📚 عربي</div>
-    <div class="course" onclick="openCourse('انجليزي','الدرس الاول')">📚 انجليزي</div>
-    <div class="course" onclick="openCourse('كيميا','الدرس الاول')">📚 كيميا</div>
-    <div class="course" onclick="openCourse('فيزيا','الدرس الاول')">📚 فيزيا</div>
-    <div class="course" onclick="openCourse('أحياء','الدرس الاول')">📚 أحياء</div>
-    <p id="lesson"></p>
-  </div>
+<div class="wrap">
+<header>
+  <h1 class="brand">ورقتي <span>ثانوية عامة</span></h1>
+  <p>ملازم شرح، ملخصات ليلة الامتحان، امتحانات السنين ونماذج الوزارة. تحميل PDF ببلاش.</p>
+</header>
+<nav aria-label="الأقسام">
+  <button id="tabBrowse" aria-pressed="true">تصفّح الملفات</button>
+  <button id="tabUp" aria-pressed="false">ارفع ملزمتك (للمدرسين)</button>
+</nav>
+
+<main id="browse">
+  <div class="step">السنة</div><div class="chips" id="cYear"></div>
+  <div id="trackBox"><div class="step">الشعبة</div><div class="chips" id="cTrack"></div></div>
+  <div class="step">المادة</div><div class="chips" id="cSub"></div>
+  <div class="step">النوع</div><div class="chips" id="cType"></div>
+  <div class="list" id="list" aria-live="polite"></div>
+</main>
+
+<main id="upload" class="hid">
+  <form id="auth" onsubmit="return false">
+    <p style="margin:0">سجّل دخولك كمدرس عشان ترفع ملازمك.</p>
+    <label>الإيميل<input id="aMail" type="email" autocomplete="email"></label>
+    <label>الباسورد<input id="aPass" type="password" autocomplete="current-password" minlength="6"></label>
+    <div class="row"><button class="dl" id="btnIn">تسجيل دخول</button><button class="dl" id="btnUp">إنشاء حساب</button></div>
+  </form>
+  <form id="upForm" class="hid">
+    <label>اسم المدرس<input id="uTeacher" required placeholder="مثال: أ/ أحمد سمير"></label>
+    <label>عنوان الملزمة<input id="uTitle" required placeholder="مثال: ملزمة الباب الأول - الكيمياء"></label>
+    <div class="row">
+      <label>السنة<select id="uYear"></select></label>
+      <label>الشعبة<select id="uTrack"></select></label>
+    </div>
+    <div class="row">
+      <label>المادة<select id="uSub"></select></label>
+      <label>النوع<select id="uType"></select></label>
+    </div>
+    <label>ملف PDF<input id="uFile" type="file" accept="application/pdf" required></label>
+    <button class="dl" type="submit">ارفع الملزمة</button>
+    <button class="chip" type="button" id="btnOut">تسجيل خروج</button>
+  </form>
+</main>
+<footer>كل ملزمة بتتراجع قبل ما تظهر للطلاب.</footer>
 </div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-let users = {"ahmed": "1234"};
+const YEARS={1:"الصف الأول",2:"الصف التاني",3:"الصف التالت"};
+const TRACKS={sci:"علمي علوم",math:"علمي رياضة",lit:"أدبي"};
+const TYPES=["ملازم شرح","ملخصات ليلة الامتحان","امتحانات سنين","نماذج الوزارة"];
+const COMMON=["اللغة العربية","اللغة الإنجليزية","اللغة الثانية"];
+const SUBJ={
+ g1:[...COMMON,"الرياضيات","الفيزياء","الكيمياء","الأحياء","التاريخ","الجغرافيا"],
+ sci:[...COMMON,"الفيزياء","الكيمياء","الأحياء","الجيولوجيا"],
+ math:[...COMMON,"التفاضل والتكامل","الجبر والهندسة الفراغية","الاستاتيكا","الديناميكا","الفيزياء","الكيمياء"],
+ lit:[...COMMON,"التاريخ","الجغرافيا","الفلسفة والمنطق","علم النفس والاجتماع","الإحصاء"]
+};
+const TEACHERS=["أ/ محمد (مثال)","أ/ منى (مثال)","أ/ كريم (مثال)","أ/ هدى (مثال)"];
+const key=(y,t)=>y==1?"g1":t;
+const subjectsFor=(y,t)=>SUBJ[key(y,t)];
 
-function signup() {
-  let name = document.getElementById("name").value;
-  let pass = document.getElementById("pass").value;
-  if (name == "" || pass == "") {
-    document.getElementById("msg").innerText = "اكتب الاسم وكلمة السر الاول";
-  } else if (users[name]) {
-    document.getElementById("msg").innerText = "الاسم ده موجود، اختار اسم تاني";
-  } else {
-    users[name] = pass;
-    document.getElementById("msg").innerText = "تم عمل الحساب، دوس تسجيل الدخول";
-  }
+// ===== حط بيانات مشروعك من Supabase هنا (Project Settings > API) =====
+const SB_URL="https://mrombmadubdecykkgvkt.supabase.co",SB_KEY="sb_publishable_iwlN7nNnhBRwn3LVQKBMyg_N3_vhfSU";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+let files=[];
+async function loadFiles(){
+ const {data,error}=await sb.from("files").select("*").eq("approved",true).order("created_at",{ascending:false});
+ if(error){toast("حصلت مشكلة في تحميل الملفات");return}
+ files=data.map(r=>({...r,sub:r.subject}));render();
 }
 
-function login() {
-  let name = document.getElementById("name").value;
-  let pass = document.getElementById("pass").value;
-  if (users[name] == pass && pass != "") {
-    document.getElementById("msg").innerText = "تم تسجيل الدخول، اهلا " + name;
-    document.getElementById("courses").style.display = "block";
-  } else {
-    document.getElementById("msg").innerText = "بياناتك غلط";
-  }
+const st={year:3,track:"sci",sub:"all",type:"all"};
+const $=id=>document.getElementById(id);
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2800)}
+function chips(box,items,cur,fn){
+ box.innerHTML="";
+ items.forEach(([v,l])=>{const b=document.createElement("button");b.className="chip";b.textContent=l;b.setAttribute("aria-pressed",String(String(v)===String(cur)));b.onclick=()=>fn(v);box.appendChild(b)});
+}
+function render(){
+ $("trackBox").classList.toggle("hid",st.year==1);
+ chips($("cYear"),Object.entries(YEARS),st.year,v=>{st.year=+v;if(v==1)st.track="all";else if(st.track=="all")st.track="sci";st.sub="all";render()});
+ if(st.year!=1)chips($("cTrack"),Object.entries(TRACKS),st.track,v=>{st.track=v;st.sub="all";render()});
+ chips($("cSub"),[["all","الكل"],...subjectsFor(st.year,st.track).map(s=>[s,s])],st.sub,v=>{st.sub=v;render()});
+ chips($("cType"),[["all","الكل"],...TYPES.map(s=>[s,s])],st.type,v=>{st.type=v;render()});
+ const res=files.filter(f=>f.year==st.year&&f.track==(st.year==1?"all":st.track)&&(st.sub=="all"||f.sub==st.sub)&&(st.type=="all"||f.type==st.type));
+ const L=$("list");L.innerHTML="";
+ if(!res.length){L.innerHTML='<div class="empty">مفيش ملفات هنا لسه. لو إنت مدرس، ارفع ملزمتك من التبويب اللي فوق.</div>';return}
+ res.forEach(f=>{
+  const d=document.createElement("div");d.className="file";
+  const info=document.createElement("div");info.className="info";
+  const h=document.createElement("h3");h.textContent=f.title;
+  const sm=document.createElement("small");sm.textContent=`${f.teacher} · ${f.sub}`;
+  const tg=document.createElement("span");tg.className="tag";tg.textContent=f.type;sm.appendChild(tg);
+  info.append(h,sm);
+  const b=document.createElement("button");b.className="dl";b.textContent="تحميل PDF";
+  b.onclick=()=>{
+   const {data}=sb.storage.from("pdfs").getPublicUrl(f.path,{download:f.title+".pdf"});
+   location.href=data.publicUrl;
+  };
+  d.append(info,b);L.appendChild(d);
+ });
 }
 
-function openCourse(title, lesson, file) {
-  document.getElementById("lesson").innerHTML = title + " - " + lesson + (file ? '<br><a href="' + file + '" target="_blank">Open PDF</a>' : '');
+// الرفع
+function fill(sel,items){sel.innerHTML="";items.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sel.appendChild(o)})}
+function fillUp(){
+ const y=$("uYear").value||"3";
+ const tr=$("uTrack");
+ if(y=="1"){fill(tr,[["all","عام (كل الشعب)"]])}else{const c=tr.value;fill(tr,Object.entries(TRACKS));if(TRACKS[c])tr.value=c}
+ fill($("uSub"),subjectsFor(+y,tr.value).map(s=>[s,s]));
 }
+fill($("uYear"),Object.entries(YEARS));$("uYear").value="3";
+fill($("uType"),TYPES.map(t=>[t,t]));
+fillUp();
+$("uYear").onchange=fillUp;$("uTrack").onchange=fillUp;
+async function authUI(){
+ const {data}=await sb.auth.getSession();const on=!!data.session;
+ $("auth").classList.toggle("hid",on);$("upForm").classList.toggle("hid",!on);
+}
+$("btnIn").onclick=async()=>{
+ const {error}=await sb.auth.signInWithPassword({email:$("aMail").value.trim(),password:$("aPass").value});
+ error?toast("الإيميل أو الباسورد غلط"):authUI();
+};
+$("btnUp").onclick=async()=>{
+ const {error}=await sb.auth.signUp({email:$("aMail").value.trim(),password:$("aPass").value});
+ error?toast(error.message):toast("تم إنشاء الحساب. أكّد الإيميل وبعدين سجّل دخول");
+};
+$("btnOut").onclick=async()=>{await sb.auth.signOut();authUI()};
+$("upForm").onsubmit=async e=>{
+ e.preventDefault();
+ const file=$("uFile").files[0];
+ if(!file||file.type!=="application/pdf"){toast("اختار ملف PDF بس");return}
+ if(file.size>25*1024*1024){toast("الملف أكبر من 25 ميجا");return}
+ const btn=e.submitter;btn.disabled=true;
+ const {data:{session}}=await sb.auth.getSession();
+ const path=`${session.user.id}/${Date.now()}.pdf`;
+ let r=await sb.storage.from("pdfs").upload(path,file,{contentType:"application/pdf"});
+ if(r.error){toast("فشل رفع الملف");btn.disabled=false;return}
+ r=await sb.from("files").insert({year:+$("uYear").value,track:$("uTrack").value,subject:$("uSub").value,type:$("uType").value,teacher:$("uTeacher").value.trim(),title:$("uTitle").value.trim(),path});
+ btn.disabled=false;
+ if(r.error){toast("فشل حفظ بيانات الملزمة");return}
+ e.target.reset();$("uYear").value="3";fillUp();
+ toast("تم الرفع. هتظهر للطلاب بعد المراجعة");
+};
+
+function show(w){
+ $("browse").classList.toggle("hid",w!=="browse");$("upload").classList.toggle("hid",w!=="upload");
+ $("tabBrowse").setAttribute("aria-pressed",String(w==="browse"));$("tabUp").setAttribute("aria-pressed",String(w==="upload"));
+}
+$("tabBrowse").onclick=()=>show("browse");$("tabUp").onclick=()=>show("upload");
+render();loadFiles();authUI();
 </script>
-<p class="contact">للاستفسار: 01012687124</p>
 </body>
 </html>
